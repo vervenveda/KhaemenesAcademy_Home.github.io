@@ -46,6 +46,9 @@ footer a{color:var(--cream)}
  .academy-breadcrumbs{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 16px;background:var(--ink);color:var(--cream);font-size:16px;text-align:center}
  .donation-card{padding:24px;text-align:center;border:1px solid var(--gold);border-radius:7px;background:#fffdf8}.donation-card h2{font-size:33px;margin:0 0 10px}
  @media(max-width:650px){.hero p:not(.eyebrow){font-size:20px}}
+body > #vnv333NetworkTicker{top:0!important}
+body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
 </style>
 </head>
 <body>
@@ -93,11 +96,24 @@ footer a{color:var(--cream)}
 </main>
 <footer><div>Khaemenes Academy · Verve N Veda · Lifelong Learning</div><nav class="footer-links" aria-label="Footer"><a href="https://vervenveda.com/Khaemenes_Academy.github.io/student/">Student</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Family</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/">Full Academy</a></nav></footer>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script>window.VNV333Ticker?.mount?.();</script>
+
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>window.VNV_TICKER?.autoPopulate?.({label:"Khaemenes Academy Quick Links",max:14,before:".academy-breadcrumbs"});</script>
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
 <script>window.VNV_HEADER?.mount?.({title:"Khaemenes Academy",subtitle:"Welcome · Enter the Full Academy",icon:"KA",home:"https://vervenveda.com/Khaemenes_Academy.github.io/?explore=1",replaceLegacy:false,actions:[]});</script>
+<script id="academy-welcome-chrome-order">
+(()=>{"use strict";
+ const ids=["vnv333NetworkTicker","vnvTickerAutoPopulate","vnvHeaderAutoPopulate"];
+ function align(){
+  window.VNV333Ticker?.mount?.();
+  const boundary=document.querySelector(".academy-breadcrumbs");
+  if(!boundary||boundary.parentNode!==document.body)return;
+  for(const id of ids){const node=document.getElementById(id);if(node)document.body.insertBefore(node,boundary);}
+ }
+ align();
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",align,{once:true});
+})();
+</script>
 <script>window.KhaemenesClassToolsConfigV1=Object.freeze({id:"academy-welcome",match:()=>/\/KhaemenesAcademy_Home\.github\.io\/(?:index\.html)?$/i.test(location.pathname),toggleLabel:"Tools",ariaLabel:"Academy welcome tools",tools:[{type:"link",label:"Academy",href:"https://vervenveda.com/Khaemenes_Academy.github.io/?explore=1"},{type:"link",label:"Student",href:"https://vervenveda.com/Khaemenes_Academy.github.io/student/"},{type:"link",label:"Family",href:"https://vervenveda.com/Khaemenes_Academy.github.io/family/"},{type:"link",label:"Teacher",href:"https://vervenveda.com/Khaemenes_Academy.github.io/teacher-admin/"},{type:"link",label:"Adult",href:"https://vervenveda.com/Khaemenes_Academy.github.io/adult/"},{type:"link",label:"Offline",href:"https://vervenveda.com/Khaemenes_Academy.github.io/offline/"}]});</script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
